@@ -1,4 +1,4 @@
-const C='bibliotheque-2026-12-24.4',COVERS='covers-v9';
+const C='bibliotheque-2026-12-24.5',COVERS='covers-v9';
 self.addEventListener('install',e=>{
   e.waitUntil(caches.open(C).then(c=>Promise.allSettled(
     ['./','index.html','manifest.webmanifest','icon.svg','icon-180.png','icon-192.png','icon-512.png']
