@@ -33,10 +33,10 @@ form{display:grid;gap:10px}label{font-size:13px;color:#bbb}.primary{background:#
 </style></head><body>
 <header><h1>Bibliothèque</h1><div class="rule"></div></header>
 <div class="tools"><div class="searchrow"><input id="q" type="search" placeholder="Rechercher dans tout le catalogue…" autocomplete="off"><button class="gear" id="settingsBtn" aria-label="Paramètres" title="Paramètres">⚙</button></div></div>
-<main id="list"></main><div class="ver">Bibliothèque v2026-12-27.8 · couvertures validées en couleur</div>
+<main id="list"></main><div class="ver">Bibliothèque v2026-12-27.9 · couvertures validées en couleur</div>
 <div id="updateBanner" hidden role="status"><span>Une nouvelle version de Bibliothèque est disponible.</span><button id="updateBtn" type="button">Mettre à jour</button></div>
 <nav><div class="tabs"><button data-tab="Romans">Romans</button><button data-tab="Polars">Polars</button><button data-tab="Arts">Arts</button><button data-tab="Essais">Essais</button><button data-tab="Divers">Divers</button></div><button id="add" aria-label="Ajouter un livre">+</button></nav>
-<div class="modal" id="settingsModal"><div class="sheet settings"><button class="close" data-close="settingsModal">×</button><h2>Paramètres</h2><p>Les livres que tu ajoutes sont stockés sur cet iPhone, avec recherche automatique de couverture. Exporte-les dans un fichier de sauvegarde pour les conserver ou les restaurer avec Importer. Un ajout déjà intégré à la base ne s’affiche pas en double.</p><p id="libraryCounts"></p><p id="legacyNotes" hidden></p><div class="actions"><button id="export">Exporter mes ajouts</button><button id="importBtn">Importer</button><input id="import" type="file" accept="application/json" hidden></div><div class="ver">Bibliothèque v2026-12-27.8 · couvertures validées en couleur</div></div></div>
+<div class="modal" id="settingsModal"><div class="sheet settings"><button class="close" data-close="settingsModal">×</button><h2>Paramètres</h2><p>Les livres que tu ajoutes sont stockés sur cet iPhone, avec recherche automatique de couverture. Exporte-les dans un fichier de sauvegarde pour les conserver ou les restaurer avec Importer. Un ajout déjà intégré à la base ne s’affiche pas en double.</p><p id="libraryCounts"></p><p id="legacyNotes" hidden></p><div class="actions"><button id="export">Exporter mes ajouts</button><button id="importBtn">Importer</button><input id="import" type="file" accept="application/json" hidden></div><div class="ver">Bibliothèque v2026-12-27.9 · couvertures validées en couleur</div></div></div>
 <div class="modal" id="detailModal"><div class="sheet" id="detail"></div></div>
 <div class="modal" id="addModal"><div class="sheet" id="addSheet"><button class="close" data-close="addModal">×</button><h2>Ajouter un livre</h2><form id="form" autocomplete="off">
 <label>Titre<input name="titre" autocomplete="off" autocorrect="off" required></label><div class="row"><label>Nom de l’auteur<input name="nom" autocomplete="off" autocorrect="off" required></label><label>Prénom<input name="prenom" autocomplete="off" autocorrect="off"></label></div>
@@ -113,15 +113,15 @@ let viewerBook=null,viewerIdx=0;
 function openViewer(b){const p=PAGES[b.id];if(!p)return;viewerBook=b;viewerIdx=0;
  $('#vTitle').textContent=b.titre;$('#vAuthor').textContent=author(b);
  const track=$('#vTrack');track.innerHTML='';
- for(let i=1;i<=p.n;i++){const d=document.createElement('div');d.className='vslide';const img=document.createElement('img');img.alt='';img.decoding='async';if(i<=2)img.src='pages/'+p.dir+'/page-'+i+'.svg';img.dataset.src='pages/'+p.dir+'/page-'+i+'.svg';d.appendChild(img);track.appendChild(d)}
+ for(let i=1;i<=p.n;i++){const d=document.createElement('div');d.className='vslide';const img=document.createElement('img');img.alt='';img.decoding='async';if(i<=3)img.src='pages/'+p.dir+'/page-'+i+'.svg';img.dataset.src='pages/'+p.dir+'/page-'+i+'.svg';d.appendChild(img);track.appendChild(d)}
  $('#vDots').innerHTML=Array.from({length:p.n},(_,i)=>'<i'+(i===0?' class="on"':'')+'></i>').join('');
  $('#viewer').classList.add('open');document.body.classList.add('modal-open');
- requestAnimationFrame(()=>vGo(0,false));}
+ requestAnimationFrame(()=>vGo(0,false));setTimeout(()=>{if(viewerBook===b)track.querySelectorAll('img').forEach((img,j)=>setTimeout(()=>{if(viewerBook===b&&!img.getAttribute('src'))img.src=img.dataset.src},j*200))},600);}
 function updateViewer(){const b=viewerBook;if(!b)return;const p=PAGES[b.id],track=$('#vTrack');
  const i=Math.max(0,Math.min(p.n-1,viewerIdx));viewerIdx=i;
  $('#vCap').textContent=p.caps[i]||'';$('#vCount').textContent=(i+1)+' / '+p.n;
  document.querySelectorAll('#vDots i').forEach((d,j)=>d.classList.toggle('on',j===i));
- track.querySelectorAll('img').forEach((img,j)=>{if(Math.abs(j-i)<=1&&!img.getAttribute('src'))img.src=img.dataset.src});}
+ track.querySelectorAll('img').forEach((img,j)=>{if(Math.abs(j-i)<=2&&!img.getAttribute('src'))img.src=img.dataset.src});}
 function closeViewer(){$('#viewer').classList.remove('open');viewerBook=null;$('#vTrack').innerHTML=''}
 function detail(id){const b=books().find(x=>String(x.id)===String(id));if(!b)return;returnBookId=String(id);
  $('#detail').innerHTML=`<button class="close" data-close="detailModal">×</button>${coverHTML(b,'detailcover')}<h2>${esc(b.titre)}</h2><div class="author">${esc(author(b))}</div>`+
