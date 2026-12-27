@@ -15,28 +15,28 @@ body.modal-open{overflow:hidden;background:#111}body.modal-open:before{display:n
 form{display:grid;gap:10px}label{font-size:13px;color:#bbb}.primary{background:#f2f2f2;color:#111;border:0;border-radius:10px;padding:13px;font-weight:bold}.searchcount{padding:10px 16px;color:#bbb;font-size:13px;border-bottom:1px solid #333}.empty{padding:36px 24px;text-align:center;color:#ccc;line-height:1.6}.ver{text-align:center;color:#777;font-size:12px;padding:18px}
 #updateBanner{position:fixed;left:12px;right:12px;bottom:calc(88px + env(safe-area-inset-bottom));z-index:70;display:flex;align-items:center;gap:10px;background:#f2f2f2;color:#111;border:1px solid #fff;border-radius:14px;padding:12px 14px;box-shadow:0 8px 30px rgba(0,0,0,.55);font-size:14px}#updateBanner[hidden]{display:none}#updateBanner span{flex:1;line-height:1.35}#updateBtn{background:#111;color:#fff;border:0;border-radius:10px;padding:10px 14px;font-weight:bold;white-space:nowrap}body.modal-open #updateBanner{visibility:hidden}
 #statutSelect{font:inherit;font-size:16px;background:#111;color:#fff;border:1px solid #555;border-radius:8px;padding:6px 10px;max-width:65%}.feuilleter{text-align:center;color:#ccc;font-family:Georgia,serif;font-style:italic;font-size:14px;margin:-6px 0 16px}.detailcover.feuilleter-on{cursor:pointer}
-#viewer{position:fixed;inset:0;background:#000;z-index:90;display:none;flex-direction:column;overflow:hidden}
+#viewer{position:fixed;top:0;left:0;right:0;height:var(--vvh,100dvh);min-height:var(--vvh,100dvh);transform:translateY(var(--vvoffset,0px));background:#000;z-index:90;display:none;flex-direction:column;overflow:hidden}
 #viewer.open{display:flex}
-#viewer .vhead{display:flex;align-items:flex-start;gap:12px;padding:calc(env(safe-area-inset-top,0px) + 54px) 16px 12px;color:#fff;background:#000;border-bottom:1px solid #262626}
+#viewer .vhead{flex:0 0 auto;display:flex;align-items:flex-start;gap:12px;padding:calc(env(safe-area-inset-top,0px) + 54px) 16px 12px;color:#fff;background:#000;border-bottom:1px solid #262626}
 #viewer .vtitle{flex:1;font-family:Georgia,serif}
 #viewer .vtitle b{display:block;font-size:20px;line-height:1.25}
 #viewer .vtitle span{color:#bbb;font-style:italic;font-size:14px}
 #viewer .vclose{background:#222;color:#fff;border:1px solid #777;border-radius:50%;width:44px;height:44px;flex:0 0 44px;font-size:22px;line-height:1;padding:0}
-#viewer .vtrack{flex:1;display:flex;width:100%;touch-action:none;will-change:transform;-webkit-user-select:none;user-select:none}
-#viewer .vslide{flex:0 0 100%;width:100%;min-width:100%;max-width:100%;display:flex;align-items:center;justify-content:center;padding:6px 0;box-sizing:border-box;overflow:hidden}
-#viewer .vslide img{width:calc(100% - 20px);height:100%;object-fit:contain;background:#000;-webkit-user-drag:none;pointer-events:none}
-#viewer .vcap{color:#ddd;font-family:Georgia,serif;font-style:italic;text-align:center;font-size:14.5px;line-height:1.45;padding:10px 22px 4px;min-height:44px}
-#viewer .vfoot{display:flex;flex-direction:column;align-items:center;gap:7px;padding:6px 16px calc(env(safe-area-inset-bottom,0px) + 16px);color:#bbb;font-size:13px}
+#viewer .vtrack{flex:1 1 auto;min-height:0;display:flex;width:100%;touch-action:none;will-change:transform;-webkit-user-select:none;user-select:none}
+#viewer .vslide{flex:0 0 100%;width:100%;min-width:100%;max-width:100%;height:100%;min-height:0;display:flex;align-items:center;justify-content:center;padding:6px 10px;box-sizing:border-box;overflow:hidden}
+#viewer .vslide img{max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;object-position:center;background:#000;-webkit-user-drag:none;pointer-events:none}
+#viewer .vcap{flex:0 0 auto;color:#ddd;font-family:Georgia,serif;font-style:italic;text-align:center;font-size:14.5px;line-height:1.45;padding:10px 22px 4px;min-height:44px}
+#viewer .vfoot{flex:0 0 auto;display:flex;flex-direction:column;align-items:center;gap:7px;padding:6px 16px calc(env(safe-area-inset-bottom,0px) + 16px);color:#bbb;font-size:13px}
 #viewer .vdots{display:flex;gap:7px}
 #viewer .vdots i{width:7px;height:7px;border-radius:50%;background:#555;display:block}
 #viewer .vdots i.on{background:#fff}
 </style></head><body>
 <header><h1>Bibliothèque</h1><div class="rule"></div></header>
 <div class="tools"><div class="searchrow"><input id="q" type="search" placeholder="Rechercher dans tout le catalogue…" autocomplete="off"><button class="gear" id="settingsBtn" aria-label="Paramètres" title="Paramètres">⚙</button></div></div>
-<main id="list"></main><div class="ver">Bibliothèque v2026-12-27.7 · couvertures validées en couleur</div>
+<main id="list"></main><div class="ver">Bibliothèque v2026-12-27.8 · couvertures validées en couleur</div>
 <div id="updateBanner" hidden role="status"><span>Une nouvelle version de Bibliothèque est disponible.</span><button id="updateBtn" type="button">Mettre à jour</button></div>
 <nav><div class="tabs"><button data-tab="Romans">Romans</button><button data-tab="Polars">Polars</button><button data-tab="Arts">Arts</button><button data-tab="Essais">Essais</button><button data-tab="Divers">Divers</button></div><button id="add" aria-label="Ajouter un livre">+</button></nav>
-<div class="modal" id="settingsModal"><div class="sheet settings"><button class="close" data-close="settingsModal">×</button><h2>Paramètres</h2><p>Les livres que tu ajoutes sont stockés sur cet iPhone, avec recherche automatique de couverture. Exporte-les dans un fichier de sauvegarde pour les conserver ou les restaurer avec Importer. Un ajout déjà intégré à la base ne s’affiche pas en double.</p><p id="libraryCounts"></p><p id="legacyNotes" hidden></p><div class="actions"><button id="export">Exporter mes ajouts</button><button id="importBtn">Importer</button><input id="import" type="file" accept="application/json" hidden></div><div class="ver">Bibliothèque v2026-12-27.7 · couvertures validées en couleur</div></div></div>
+<div class="modal" id="settingsModal"><div class="sheet settings"><button class="close" data-close="settingsModal">×</button><h2>Paramètres</h2><p>Les livres que tu ajoutes sont stockés sur cet iPhone, avec recherche automatique de couverture. Exporte-les dans un fichier de sauvegarde pour les conserver ou les restaurer avec Importer. Un ajout déjà intégré à la base ne s’affiche pas en double.</p><p id="libraryCounts"></p><p id="legacyNotes" hidden></p><div class="actions"><button id="export">Exporter mes ajouts</button><button id="importBtn">Importer</button><input id="import" type="file" accept="application/json" hidden></div><div class="ver">Bibliothèque v2026-12-27.8 · couvertures validées en couleur</div></div></div>
 <div class="modal" id="detailModal"><div class="sheet" id="detail"></div></div>
 <div class="modal" id="addModal"><div class="sheet" id="addSheet"><button class="close" data-close="addModal">×</button><h2>Ajouter un livre</h2><form id="form" autocomplete="off">
 <label>Titre<input name="titre" autocomplete="off" autocorrect="off" required></label><div class="row"><label>Nom de l’auteur<input name="nom" autocomplete="off" autocorrect="off" required></label><label>Prénom<input name="prenom" autocomplete="off" autocorrect="off"></label></div>
