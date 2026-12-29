@@ -38,14 +38,14 @@ form{display:grid;gap:10px}label{font-size:13px;color:#bbb}.primary{background:#
 .samerow{display:flex;gap:14px;overflow-x:auto;padding:2px 2px 10px;-webkit-overflow-scrolling:touch}
 .samebook{flex:0 0 92px;cursor:pointer}.samebook .cover{margin:0 auto}.samebook .sametitle{font-family:Georgia,serif;font-size:13px;line-height:1.3;margin-top:7px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 #notePerso{margin-top:4px}
-.envieprice{flex:none;text-align:right;font-family:Georgia,serif}.envieprice b{display:block;font-size:16px}.envieprice span{color:#999;font-size:11px}
+.envieprice{flex:none;text-align:right;font-family:Georgia,serif}.envieprice b{display:block;font-size:16px}.envieprice span{color:#999;font-size:11px} .envie .cover{height:auto;padding:0;background:#111}.envie .cover img{position:static;opacity:1;height:auto;display:block}
 </style></head><body>
 <header><h1>Bibliothèque</h1><div class="rule"></div></header>
 <div class="tools"><div class="searchrow"><input id="q" type="search" placeholder="Rechercher titre, auteur, ISBN, kobo…" autocomplete="off"><button class="gear" id="settingsBtn" aria-label="Paramètres" title="Paramètres">⚙</button></div><div class="filterrow"><select id="statusFilter" aria-label="Filtrer par statut"><option value="">Tous les statuts</option><option>En cours</option><option>À lire</option><option>Sur Kobo</option><option>Lu</option><option>À déterminer (Kobo / Lu)</option><option value="__heart">♥ Coups de cœur</option><option value="__envies">Envies · livres photo recherchés</option></select></div></div>
-<main id="list"></main><div class="ver">Bibliothèque v2026-12-29.6 · couvertures validées en couleur</div>
+<main id="list"></main><div class="ver">Bibliothèque v2026-12-29.7 · couvertures validées en couleur</div>
 <div id="updateBanner" hidden role="status"><span>Une nouvelle version de Bibliothèque est disponible.</span><button id="updateBtn" type="button">Mettre à jour</button></div>
 <nav><div class="tabs"><button data-tab="Romans">Romans</button><button data-tab="Polars">Polars</button><button data-tab="Arts">Arts</button><button data-tab="Essais">Essais</button><button data-tab="Divers">Divers</button></div><button id="add" aria-label="Ajouter un livre">+</button></nav>
-<div class="modal" id="settingsModal"><div class="sheet settings"><button class="close" data-close="settingsModal">×</button><h2>Paramètres</h2><p>Les livres que tu ajoutes sont stockés sur cet iPhone, avec recherche automatique de couverture. Statuts, notes personnelles et coups de cœur sont aussi stockés sur cet iPhone. Exporte le tout dans un fichier de sauvegarde pour les conserver ou les restaurer avec Importer. Un ajout déjà intégré à la base ne s’affiche pas en double.</p><p id="libraryCounts"></p><p id="legacyNotes" hidden></p><div class="actions"><button id="export">Exporter mes ajouts</button><button id="importBtn">Importer</button><input id="import" type="file" accept="application/json" hidden></div><div class="ver">Bibliothèque v2026-12-29.6 · couvertures validées en couleur</div></div></div>
+<div class="modal" id="settingsModal"><div class="sheet settings"><button class="close" data-close="settingsModal">×</button><h2>Paramètres</h2><p>Les livres que tu ajoutes sont stockés sur cet iPhone, avec recherche automatique de couverture. Statuts, notes personnelles et coups de cœur sont aussi stockés sur cet iPhone. Exporte le tout dans un fichier de sauvegarde pour les conserver ou les restaurer avec Importer. Un ajout déjà intégré à la base ne s’affiche pas en double.</p><p id="libraryCounts"></p><p id="legacyNotes" hidden></p><div class="actions"><button id="export">Exporter mes ajouts</button><button id="importBtn">Importer</button><input id="import" type="file" accept="application/json" hidden></div><div class="ver">Bibliothèque v2026-12-29.7 · couvertures validées en couleur</div></div></div>
 <div class="modal" id="detailModal"><div class="sheet" id="detail"></div></div>
 <div class="modal" id="addModal"><div class="sheet" id="addSheet"><button class="close" data-close="addModal">×</button><h2>Ajouter un livre</h2><form id="form" autocomplete="off">
 <label>Titre<input name="titre" autocomplete="off" autocorrect="off" required></label><div class="row"><label>Nom de l’auteur<input name="nom" autocomplete="off" autocorrect="off" required></label><label>Prénom<input name="prenom" autocomplete="off" autocorrect="off"></label></div>
@@ -113,22 +113,22 @@ function setBookField(b,key,val){const add=store.adds.find(x=>String(x.id)===Str
 function bookHTML(b,extra){return `<article class="book" data-id="${b.id}">${coverHTML(b)}<div><div class="title" title="${esc(b.titre)}">${esc(b.titre)}${b.coupdecoeur?' <span class="heart" title="Coup de cœur">♥</span>':''}</div><div class="author">${esc(author(b))}${extra?' · '+esc(extra):''}</div></div></article>`}
 function matchesQuery(b,q){const hay=norm([b.titre,author(b),b.editeur,b.collection,b.genre,(b.genres||[]).join(' '),genreLabel(b),b.statut,b.support,b.isbn,b.notePerso,b.coupdecoeur?'coup de coeur coeur favori':''].join(' '));if(hay.includes(q))return true;const digits=q.replace(/[^0-9x]/g,'');if(digits.length>=4&&isbnKey(b).toLowerCase().includes(digits))return true;return q.split(/\s+/).filter(Boolean).every(w=>hay.includes(w))}
 const ENVIES=[
-['Frontier','Anouk Masson Krantz','72,48 €','port inclus'],
-['Ranchland','Anouk Masson Krantz','78,01 €','port inclus'],
-['On This Earth, A Shadow Falls','Nick Brandt','310,76 €','port inclus · compilation complète, 192 pages'],
-["Album de famille de l'Afrique sauvage",'Laurent Baheux','73,00 €','port inclus'],
-['Revealing Character','Robb Kendrick','29,60 €','prix de référence'],
-['The Last Cowboy','Adam Jahiel','71,67 €','prix de référence'],
-['In the American West','Richard Avedon','84,62 €','pas l’édition espagnole'],
-['Wild Souls I','Griet Van Malderen','86 €','hors port, en direct'],
-['Wild Souls II','Griet Van Malderen','120 €','hors port, en direct'],
-['Yosemite and the Range of Light','Ansel Adams','sous 300 €','port inclus · relié grand format 1979 uniquement'],
-['American Photographs','Walker Evans','58 €','hors port · édition MoMA 75e anniversaire'],
-['Cape Light','Joel Meyerowitz','55 €','Aperture, édition 50e anniversaire 2026'],
-['Uncommon Places','Stephen Shore','sous 100 €','port inclus · Aperture 2015']];
-function enviesHTML(q){const rows=ENVIES.filter(e=>!q||norm(e.join(' ')).includes(q));if(!rows.length)return '';return `<div class="sectionhead">Envies <span>· ${rows.length} livre${rows.length>1?'s':''} photo sous surveillance prix</span></div><div class="searchcount">Veille mensuelle le 12 · alerte seulement si baisse sous le prix de référence · prochain passage le 12 janvier 2027</div>`+rows.map(e=>`<article class="book envie">${coverHTML({id:'envie',nom:e[1].split(' ').slice(-1)[0],titre:e[0]})}<div><div class="title">${esc(e[0])}</div><div class="author">${esc(e[1])}</div></div><div class="envieprice"><b>${esc(e[2])}</b><span>${esc(e[3])}</span></div></article>`).join('')}
+['Frontier','Anouk Masson Krantz','72,48 €','port inclus','frontier'],
+['Ranchland','Anouk Masson Krantz','78,01 €','port inclus','ranchland'],
+['On This Earth, A Shadow Falls','Nick Brandt','310,76 €','port inclus · compilation complète, 192 pages','brandt'],
+["Album de famille de l'Afrique sauvage",'Laurent Baheux','73,00 €','port inclus','baheux-album'],
+['Revealing Character','Robb Kendrick','29,60 €','prix de référence','kendrick'],
+['The Last Cowboy','Adam Jahiel','71,67 €','prix de référence','jahiel'],
+['In the American West','Richard Avedon','84,62 €','pas l’édition espagnole','avedon'],
+['Wild Souls I','Griet Van Malderen','86 €','hors port, en direct','wild-souls-1'],
+['Wild Souls II','Griet Van Malderen','120 €','hors port, en direct','wild-souls-2'],
+['Yosemite and the Range of Light','Ansel Adams','sous 300 €','port inclus · relié grand format 1979 uniquement','adams'],
+['American Photographs','Walker Evans','58 €','hors port · édition MoMA 75e anniversaire','evans'],
+['Cape Light','Joel Meyerowitz','55 €','Aperture, édition 50e anniversaire 2026','meyerowitz'],
+['Uncommon Places','Stephen Shore','sous 100 €','port inclus · Aperture 2015','shore']];
+function enviesHTML(q){const rows=ENVIES.filter(e=>!q||norm(e.join(' ')).includes(q));if(!rows.length)return '';return `<div class="sectionhead">Envies <span>· ${rows.length} livre${rows.length>1?'s':''} photo sous surveillance prix</span></div><div class="searchcount">Veille mensuelle le 12 · alerte seulement si baisse sous le prix de référence · prochain passage le 12 janvier 2027</div>`+rows.map(e=>`<article class="book envie"><div class="cover has-cover"><img src="couvertures/envie-${e[4]}.svg" alt="Couverture de ${esc(e[0])}" loading="lazy"></div><div><div class="title">${esc(e[0])}</div><div class="author">${esc(e[1])}</div></div><div class="envieprice"><b>${esc(e[2])}</b><span>${esc(e[3])}</span></div></article>`).join('')}
 function render(scrollY){const q=norm($('#q').value),sf=$('#statusFilter').value,all=books();
- document.querySelectorAll('.tabs button').forEach(x=>{const n=all.filter(b=>genreTabs(b).includes(x.dataset.tab)).length;x.innerHTML=esc(x.dataset.tab)+'<small>'+n+'</small>';x.classList.toggle('on',!q&&!sf&&x.dataset.tab===tab)});
+ document.querySelectorAll('.tabs button').forEach(x=>{x.textContent=x.dataset.tab;x.classList.toggle('on',!q&&!sf&&x.dataset.tab===tab)});
  const byAuthorTitle=(a,b)=>norm(a.nom+a.prenom+a.titre).localeCompare(norm(b.nom+b.prenom+b.titre));
  let list=((q||sf)?all:all.filter(inTab)).filter(b=>(!q||matchesQuery(b,q))&&(!sf||(sf==='__heart'?!!b.coupdecoeur:b.statut===sf)));
  list.sort(byAuthorTitle);
