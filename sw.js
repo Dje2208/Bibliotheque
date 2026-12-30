@@ -1,6 +1,6 @@
 // Service worker Bibliothèque : réseau d'abord, cache en secours hors-ligne.
 // Mise à jour proposée par bandeau ; activation uniquement au clic « Mettre à jour ».
-const CACHE = "bibliotheque-2026-12-30.13";
+const CACHE = "bibliotheque-2026-12-30.14";
 self.addEventListener("install", e => {
   e.waitUntil(caches.open(CACHE).then(c => Promise.allSettled(
     ["./", "index.html", "manifest.webmanifest", "icon.svg", "icon-180.png", "icon-192.png", "icon-512.png"].map(u => c.add(new Request(u, {cache: "reload"})))
